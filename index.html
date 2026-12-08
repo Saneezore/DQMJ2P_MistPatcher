@@ -151,7 +151,6 @@
 <div class="tabs">
   <div class="tab-btn active" data-tab="patches">Patches</div>
   <div class="tab-btn" data-tab="randomizer">Randomizer</div>
-  <div class="tab-btn" data-tab="dev">Dev</div>
 </div>
 <div class="card tab-host">
   <div id="tab-patches" class="tab-panel active">
@@ -159,9 +158,6 @@
   </div>
   <div id="tab-randomizer" class="tab-panel">
     <div id="randomizerList"></div>
-  </div>
-  <div id="tab-dev" class="tab-panel">
-    <div id="devPatchList" class="patch-grid"></div>
   </div>
 </div>
 <div class="card warn" style="margin-bottom:.8em;font-size:.85em">
@@ -1983,7 +1979,7 @@ function Patch_FormatMultiplier(Value) {
 const Patch_Definitions = [
     {
         Key:      'grow_msg_pool',
-        Dev:      true,
+        Hidden:   true,
         Label:    'New message pool size',
         Required: true,
         Target:   'arm9',
@@ -1993,7 +1989,7 @@ const Patch_Definitions = [
         },
         Param: {
             Type: 'hex', Default: 0x37000, Label: 'Size', Note: 'multiple of 0x1000, maximum of 0x40000',
-            Validate: (Value) => Value > 0 && Value <= 0x40000 && (Value & 0xFFF) === 0,
+            Validate: (Value) => Value > 0 && (Value & 0xFFF) === 0,
         },
     },
     {
@@ -2190,7 +2186,6 @@ function UI_El(Tag, ClassName) {
 }
 const UI_PatchState       = {};
 const UI_PatchListElement = document.getElementById('patchList');
-const UI_DevPatchListElement = document.getElementById('devPatchList');
 for (const PatchDef of Patch_Definitions) {
     const DefaultOn = !!(PatchDef.Required || PatchDef.DefaultOn);
     const State = {
@@ -2278,8 +2273,7 @@ for (const PatchDef of Patch_Definitions) {
         }
     }
 
-    const PatchList = PatchDef.Dev ? UI_DevPatchListElement : UI_PatchListElement;
-    PatchList.append(RowElement);
+    UI_PatchListElement.append(RowElement);
 }
 
 const RandomizerState = {
