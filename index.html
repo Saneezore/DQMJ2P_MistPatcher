@@ -1357,6 +1357,7 @@ async function Apply_NewSynths(FS, FileMap, Zip, Names, Log) {
 
 function ItemVendor_ReadBinaryTable(Data) {
     const Records = [];
+    console.log("READ",Data);
     for (let Off = 8; Off + 4 <= Data.length; Off += 4) {
         const Rank = Data[Off] | (Data[Off + 1] << 8);
         Records.push([
@@ -1370,12 +1371,13 @@ function ItemVendor_WriteBinaryTable(Records) {
     const Bytes  = [];
     const Push16 = (V) => { Bytes.push(V & 0xFF, (V >>> 8) & 0xFF); };
 
-    Push16(0x5354);Push16(0x5245);
-    Push16(0x0001);Push16(0x0000);
+    Push16(0x5453);Push16(0x4552);
+    Push16(0x0100);Push16(0x0000);
     for (const [Rank, ForSale] of Records) {
         Push16(Rank); Push16(ForSale);
     }
 
+    console.log("WRITE",Uint8Array.from(Bytes));
     return Uint8Array.from(Bytes);
 }
 function ItemVendor_ParseCSVRecords(Text) {
